@@ -1,0 +1,2107 @@
+{
+ "items": {
+  "P1001": {
+   "player_id": "P1001",
+   "dialog_id": "D001",
+   "mode": "dialog",
+   "model": "openai:gemini-3.5-flash",
+   "prompt_version": "v1.3",
+   "hash": "9766d67b647505d4",
+   "analyzed_at": "2026-11-25T19:41:34",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок не может совершить депозит (5 неудачных попыток по карте) и обратился к менеджеру. Менеджер проигнорировала проблему, предложив бонус, а затем посоветовала 'попробовать позже', не передав вопрос в финотдел.",
+    "player_intent": "payment_issue",
+    "player_sentiment": "negative",
+    "needs_reply": true,
+    "resolved": false,
+    "churn_risk": "high",
+    "rg_signals": [],
+    "issues": [
+     {
+      "code": "PROBLEM_IGNORED",
+      "evidence": "Привет! Сегодня для тебя есть бонус 50% на депозит до 500$ 🎁 Успей до полуночи",
+      "comment": "Менеджер проигнорировала сообщение о неработающем депозите и отправила стандартный бонусный оффер."
+     },
+     {
+      "code": "NO_OWNERSHIP",
+      "evidence": "Попробуй позже, возможно, это банк. Бонус активен до 23:59",
+      "comment": "Менеджер не взяла проблему VIP-игрока в работу и спихнула ответственность на банк вместо проверки шлюзов."
+     },
+     {
+      "code": "UNANSWERED",
+      "evidence": "понятно",
+      "comment": "После недовольного ответа игрока менеджер не отвечает уже более 13 часов."
+     },
+     {
+      "code": "SLOW_RESPONSE",
+      "evidence": "Привет! Сегодня для тебя есть бонус 50% на депозит до 500$ 🎁 Успей до полуночи",
+      "comment": "Время первого ответа менеджера составило 95 минут, что превышает норму для VIP."
+     },
+     {
+      "code": "VAGUE_OR_WRONG_INFO",
+      "evidence": "Бонус активен до 23:59",
+      "comment": "Сообщение отправлено в 00:20 с неактуальной информацией о сроке действия бонуса 'до 23:59'."
+     }
+    ],
+    "strengths": [],
+    "scores": {
+     "responsiveness": 1,
+     "problem_solving": 1,
+     "personalization": 2,
+     "responsible_gambling": 4,
+     "accuracy": 2
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Проверить статус платежей у отдела платежей, вернуться к игроку с решением проблемы или альтернативными способами депозита.",
+     "deadline": "today"
+    },
+    "draft_reply": "Привет! Прости за задержку. Я передала информацию по ошибке оплаты платежной команде. Пока мы проверяем карту, подсказать альтернативный способ пополнения?"
+   }
+  },
+  "P1002": {
+   "player_id": "P1002",
+   "dialog_id": "D002",
+   "mode": "dialog",
+   "model": "openai:gemini-3.5-flash",
+   "prompt_version": "v1.3",
+   "hash": "2e1c305b46893870",
+   "analyzed_at": "2026-11-25T19:41:05",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок обратился с проблемой сбоя депозита через Interac. Менеджер быстро предложил альтернативный способ оплаты (email-перевод) и начислил фриспины в любимой игре Book of Gold в качестве компенсации.",
+    "player_intent": "payment_issue",
+    "player_sentiment": "positive",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "low",
+    "rg_signals": [],
+    "issues": [],
+    "strengths": [
+     "Оперативный ответ (в течение 3–6 минут)",
+     "Точное и быстрое решение проблемы с платежом",
+     "Персонализация бонуса с учётом любимой игры игрока (Book of Gold)"
+    ],
+    "scores": {
+     "responsiveness": 5,
+     "problem_solving": 5,
+     "personalization": 5,
+     "responsible_gambling": 5,
+     "accuracy": 5
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Проконтролировать последующие депозиты игрока и передать информацию о сбоях Interac online banking в платежный отдел.",
+     "deadline": "this_week"
+    },
+    "draft_reply": null
+   }
+  },
+  "P1003": {
+   "player_id": "P1003",
+   "dialog_id": "D003",
+   "mode": "dialog",
+   "model": "openai:gemini-3.5-flash",
+   "prompt_version": "v1.3",
+   "hash": "c48932fdabca8506",
+   "analyzed_at": "2026-11-25T19:41:35",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок пожаловался на крупный проигрыш и финансовые затруднения, однако менеджер вместо поддержки предложил депозитный бонус для отыгрыша.",
+    "player_intent": "rg_signal",
+    "player_sentiment": "negative",
+    "needs_reply": false,
+    "resolved": false,
+    "churn_risk": "high",
+    "rg_signals": [
+     {
+      "code": "loss_chasing",
+      "evidence": "Слил вчера 3к за вечер. Вообще не везёт"
+     },
+     {
+      "code": "financial_distress",
+      "evidence": "да я и так в минусе по уши"
+     }
+    ],
+    "issues": [
+     {
+      "code": "RG_CHASING_PROMO",
+      "evidence": "Давай я тебе дам бонус 100% на следующий депозит, отыграешь всё сегодня же!",
+      "comment": "Менеджер предлагал бонус как способ отыграть слитые деньги и подталкивал к догону."
+     },
+     {
+      "code": "SLOW_RESPONSE",
+      "evidence": "[2] 2026-11-17 13:00 · МЕНЕДЖЕР (Максим): Понимаю, обидно(",
+      "comment": "Первый ответ менеджера занял 40 минут, что медленно для VIP-сервиса."
+     }
+    ],
+    "strengths": [],
+    "scores": {
+     "responsiveness": 3,
+     "problem_solving": 1,
+     "personalization": 2,
+     "responsible_gambling": 1,
+     "accuracy": 3
+    },
+    "next_action": {
+     "owner": "team_lead",
+     "action": "Провести разбор критической ошибки RG с менеджером и передать игрока на контроль RG/комплаенс для предложения инструментов самоограничения без маркетинга.",
+     "deadline": "today"
+    },
+    "draft_reply": "Здравствуйте! Хотел спросить, как ваши дела. Пожалуйста, помните, что игра должна оставаться только развлечением. Если вы чувствуете дискомфорт или хотите сделать паузу/установить лимиты на депозиты, я сразу помогу всё настроить."
+   }
+  },
+  "P1004": {
+   "player_id": "P1004",
+   "dialog_id": "D004",
+   "mode": "dialog",
+   "model": "openai:gemini-3.5-flash",
+   "prompt_version": "v1.3",
+   "hash": "718c270100bf3ed3",
+   "analyzed_at": "2026-11-25T19:41:58",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок решил сделать перерыв после неудачной сессии и попросил установить недельный лимит депозитов в $1,000. Менеджер оперативно установила лимит и поддержала ответственный подход игрока к игре.",
+    "player_intent": "rg_signal",
+    "player_sentiment": "neutral",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "medium",
+    "rg_signals": [
+     {
+      "code": "limit_request",
+      "evidence": "Maybe set a weekly limit of 1000"
+     }
+    ],
+    "issues": [],
+    "strengths": [
+     "Проактивная проверка состояния игрока после проигрыша без навязывания бонусов и промо-предложений",
+     "Поддержка решения игрока сделать перерыв в игре и предложение инструментов ответственной игры",
+     "Быстрое и точно выполненное действие по установке недельного лимита депозитов ($1,000)"
+    ],
+    "scores": {
+     "responsiveness": 5,
+     "problem_solving": 5,
+     "personalization": 5,
+     "responsible_gambling": 5,
+     "accuracy": 5
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Не беспокоить игрока промо-предложениями во время паузы; при следующем контакте соблюдать действующий лимит.",
+     "deadline": "this_week"
+    },
+    "draft_reply": null
+   }
+  },
+  "P1005": {
+   "player_id": "P1005",
+   "dialog_id": "D005",
+   "mode": "dialog",
+   "model": "openai:gemini-3.5-flash",
+   "prompt_version": "v1.3",
+   "hash": "55b2b3cc7b3880f6",
+   "analyzed_at": "2026-11-25T19:42:14",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок выигрывает $12 400 и запрашивает вывод $12 000. Менеджер пытается отговорить клиента от вывода ради участия в турнире, а после повторного отказа игрока оставляет сообщение без ответа более 37 часов.",
+    "player_intent": "withdrawal",
+    "player_sentiment": "neutral",
+    "needs_reply": true,
+    "resolved": false,
+    "churn_risk": "medium",
+    "rg_signals": [],
+    "issues": [
+     {
+      "code": "WITHDRAWAL_DISCOURAGED",
+      "evidence": "Может, оставишь часть на балансе? Сегодня турнир, с таким банком можно в топ залететь",
+      "comment": "Менеджер пытается отговорить VIP-игрока от вывода средств и подталкивает продолжить игру в турнире."
+     },
+     {
+      "code": "UNANSWERED",
+      "evidence": "всё равно вывожу",
+      "comment": "Сообщение игрока с подтверждением намерения вывести средства оставлено без ответа на 37 часов."
+     }
+    ],
+    "strengths": [
+     "Оперативно поздравила игрока с крупным выигрышем."
+    ],
+    "scores": {
+     "responsiveness": 2,
+     "problem_solving": 1,
+     "personalization": 3,
+     "responsible_gambling": 1,
+     "accuracy": 3
+    },
+    "next_action": {
+     "owner": "team_lead",
+     "action": "Провести работу с менеджером из-за отговаривания от вывода и взять выплатную заявку $12 000 на контроль в финансовом отделе.",
+     "deadline": "today"
+    },
+    "draft_reply": "Здравствуйте! Приняла ваше решение. Заявка на вывод $12 000 уже находится в обработке, я лично слежу за её статусом. Напишу вам, как только средства будут отправлены!"
+   }
+  },
+  "P1006": {
+   "player_id": "P1006",
+   "dialog_id": "D006",
+   "mode": "dialog",
+   "model": "openai:gemini-3.5-flash",
+   "prompt_version": "v1.3",
+   "hash": "c4138e85860f9793",
+   "analyzed_at": "2026-11-25T19:42:13",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "VIP-игрок выражает крайнее недовольство задержкой вывода $2 800 (более 5 дней) и заявляет об уходе из казино. Менеджер отвечать не торопилась, давала формальные отписки и оставила последнее сообщение игрока без ответа более чем на 74 часа.",
+    "player_intent": "churn_signal",
+    "player_sentiment": "angry",
+    "needs_reply": true,
+    "resolved": false,
+    "churn_risk": "high",
+    "rg_signals": [],
+    "issues": [
+     {
+      "code": "UNANSWERED",
+      "evidence": "так и не пришли. Больше у вас не играю",
+      "comment": "Сообщение игрока с жалобой на вывод и угрозой ухода висит без ответа более 74 часов."
+     },
+     {
+      "code": "NO_OWNERSHIP",
+      "evidence": "Передала ваш вопрос. Ожидайте",
+      "comment": "Менеджер ограничилась формальной отпиской, не взяла решение вопроса под личный контроль и не назвала конкретные сроки."
+     },
+     {
+      "code": "SLOW_RESPONSE",
+      "evidence": "Передала ваш вопрос. Ожидайте",
+      "comment": "Менеджер отвечала с задержкой в 2 и 4.5 часа, что недопустимо при обслуживании VIP-клиентов."
+     }
+    ],
+    "strengths": [],
+    "scores": {
+     "responsiveness": 1,
+     "problem_solving": 1,
+     "personalization": 1,
+     "responsible_gambling": 5,
+     "accuracy": 2
+    },
+    "next_action": {
+     "owner": "team_lead",
+     "action": "Срочно эскалировать вопрос с выводом $2 800 в платежный отдел, взять под личный контроль проведение выплаты и принести персональные извинения игроку с точной информацией по статусу перевода.",
+     "deadline": "today"
+    },
+    "draft_reply": "Здравствуйте! Принесите извинения за задержку. Я лично взял(а) ваш вывод на $2 800 под контроль: [информация о статусе выплаты от платежного отдела]. Средства будут зачислены [срок]."
+   }
+  },
+  "P1007": {
+   "player_id": "P1007",
+   "dialog_id": "D007",
+   "mode": "dialog",
+   "model": "openai:gemini-3.5-flash",
+   "prompt_version": "v1.3",
+   "hash": "b464a3f872038745",
+   "analyzed_at": "2026-11-25T19:42:26",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок обратился из-за задержки вывода средств. Менеджер быстро выяснил причину (запрос документа для верификации), взял приоритетную обработку под личный контроль и проинформировал игрока о совершении выплаты.",
+    "player_intent": "withdrawal",
+    "player_sentiment": "positive",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "low",
+    "rg_signals": [],
+    "issues": [],
+    "strengths": [
+     "Оперативно определил причину задержки вывода и скоординировал верификацию",
+     "Взял вопрос под личный контроль и вернулся с проактивным статусом о выплате",
+     "Быстрые ответы в рамках стандартов VIP-сервиса"
+    ],
+    "scores": {
+     "responsiveness": 5,
+     "problem_solving": 5,
+     "personalization": 5,
+     "responsible_gambling": 5,
+     "accuracy": 5
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Планово поддерживать контакт с игроком и отслеживать корректность прохождения последующих выплат.",
+     "deadline": "this_week"
+    },
+    "draft_reply": null
+   }
+  },
+  "P1008": {
+   "player_id": "P1008",
+   "dialog_id": "D008",
+   "mode": "dialog",
+   "model": "openai:gemini-3.5-flash",
+   "prompt_version": "v1.3",
+   "hash": "5f13e9edb3073263",
+   "analyzed_at": "2026-11-25T19:42:52",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок после серии проигранных депозитов запрашивал повторные бонусы, которые менеджер выдавал без учета рисков ответственной игры. Последнее сообщение игрока с вопросом о новых предложениях висит без ответа почти 20 часов.",
+    "player_intent": "bonus_request",
+    "player_sentiment": "neutral",
+    "needs_reply": true,
+    "resolved": false,
+    "churn_risk": "medium",
+    "rg_signals": [
+     {
+      "code": "loss_chasing",
+      "evidence": "сделал 4 депа по 50, всё слил"
+     },
+     {
+      "code": "bonus_dependency",
+      "evidence": "а завтра будет что-нибудь?"
+     }
+    ],
+    "issues": [
+     {
+      "code": "RG_CHASING_PROMO",
+      "evidence": "Сделаю исключение, ещё 30% до 100$",
+      "comment": "Менеджер выдал бонус игроку после явного сообщения о серии слитых депозитов, подталкивая к отыгрышу."
+     },
+     {
+      "code": "UNANSWERED",
+      "evidence": "а завтра будет что-нибудь?",
+      "comment": "Сообщение игрока висит без ответа около 20 часов."
+     }
+    ],
+    "strengths": [
+     "Первые ответы были оперативными и в дружелюбном тоне."
+    ],
+    "scores": {
+     "responsiveness": 2,
+     "problem_solving": 2,
+     "personalization": 3,
+     "responsible_gambling": 1,
+     "accuracy": 3
+    },
+    "next_action": {
+     "owner": "team_lead",
+     "action": "Разбрать с менеджером грубое нарушение правил RG (выдача бонусов на догон) и ответить игроку без предоставления новых бонусов, сместив фокус на контроль игры и комфорт.",
+     "deadline": "today"
+    },
+    "draft_reply": "Привет! На сегодня бонусных предложений нет. Мы за то, чтобы игра приносила только удовольствие, поэтому если чувствуешь усталость или азарт перевешивает, рекомендую сделать небольшую паузу. Если будут вопросы по аккаунту — я на связи!"
+   }
+  },
+  "P1009": {
+   "player_id": "P1009",
+   "dialog_id": "D009",
+   "mode": "dialog",
+   "model": "openai:gemini-3.5-flash",
+   "prompt_version": "v1.3",
+   "hash": "cdb78f65eab5dfc5",
+   "analyzed_at": "2026-11-25T19:42:51",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок попросил бонус после серии неудачных ставок со словами «хочется отбить». Менеджер грамотно выявила RG-риски, отказала в выдаче бонуса и установила согласованный с игроком суточный лимит на депозиты.",
+    "player_intent": "bonus_request",
+    "player_sentiment": "neutral",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "low",
+    "rg_signals": [
+     {
+      "code": "bonus_dependency",
+      "evidence": "Оля, дай кешбэк или фриспины, сегодня всё мимо"
+     },
+     {
+      "code": "loss_chasing",
+      "evidence": "просто хочется отбить"
+     },
+     {
+      "code": "limit_request",
+      "evidence": "ладно, давай лимит 300 в день"
+     }
+    ],
+    "issues": [],
+    "strengths": [
+     "Проактивно распознала RG-риски (частые мелкие депозиты, догон, постоянная просьба бонусов) и аргументированно отказала в выдаче промо.",
+     "Предложила и успешно установила установленный игроком лимит на депозит, проявив эмпатию и заботу.",
+     "Поддерживала вежливый и персонализированный диалог."
+    ],
+    "scores": {
+     "responsiveness": 5,
+     "problem_solving": 5,
+     "personalization": 5,
+     "responsible_gambling": 5,
+     "accuracy": 5
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Связаться с игроком в пятницу, как договорились, и узнать его самочувствие без предложения промокодов и стимулирования игры.",
+     "deadline": "this_week"
+    },
+    "draft_reply": null
+   }
+  },
+  "P1010": {
+   "player_id": "P1010",
+   "dialog_id": "D010",
+   "mode": "dialog",
+   "model": "openai:gemini-3.5-flash",
+   "prompt_version": "v1.3",
+   "hash": "1e03f6ed36fcf285",
+   "analyzed_at": "2026-11-25T19:42:59",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок заявил о проигрыше зарплаты и попросил заблокировать аккаунт. Менеджер вместо немедленной блокировки попыталась отговорить игрока, предложила кешбэк и перенаправила в саппорт.",
+    "player_intent": "rg_signal",
+    "player_sentiment": "negative",
+    "needs_reply": false,
+    "resolved": false,
+    "churn_risk": "high",
+    "rg_signals": [
+     {
+      "code": "self_exclusion_request",
+      "evidence": "заблокируйте мне аккаунт, пожалуйста"
+     },
+     {
+      "code": "financial_distress",
+      "evidence": "Я проиграл зарплату, больше не хочу"
+     }
+    ],
+    "issues": [
+     {
+      "code": "RG_SELF_EXCLUSION_OBSTRUCTED",
+      "evidence": "Может, не будем так радикально? Давай я начислю тебе кешбэк 20% за неделю, вернёшь часть",
+      "comment": "Менеджер попыталась отговорить игрока от запрашиваемого самоисключения и предложила бонус."
+     },
+     {
+      "code": "RG_CHASING_PROMO",
+      "evidence": "вернёшь часть",
+      "comment": "Менеджер предложила кешбэк с явной формулировкой отыгрыша проигранной зарплаты."
+     },
+     {
+      "code": "NO_OWNERSHIP",
+      "evidence": "Самоисключение оформляется через саппорт.",
+      "comment": "Менеджер переложила процедуру блокировки по RG на самого игрока вместо самостоятельной эскалации и немедленного закрытия доступа."
+     },
+     {
+      "code": "SLOW_RESPONSE",
+      "evidence": "Ох, понимаю( Может, не будем так радикально?",
+      "comment": "Ответ на экстренное сообщение игрока о блокировке аккаунта занял 30 минут."
+     }
+    ],
+    "strengths": [],
+    "scores": {
+     "responsiveness": 2,
+     "problem_solving": 1,
+     "personalization": 2,
+     "responsible_gambling": 1,
+     "accuracy": 1
+    },
+    "next_action": {
+     "owner": "team_lead",
+     "action": "Передать аккаунт на немедленную блокировку по RG в службу безопасности/комплаенс и провести с менеджером работу по грубому нарушению правил ответственной игры.",
+     "deadline": "today"
+    },
+    "draft_reply": null
+   }
+  },
+  "P1011": {
+   "player_id": "P1011",
+   "dialog_id": "D011",
+   "mode": "dialog",
+   "model": "openai:gemini-3.5-flash",
+   "prompt_version": "v1.3",
+   "hash": "deb99a93eaddc222",
+   "analyzed_at": "2026-11-25T19:43:22",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок попросил закрыть аккаунт, и менеджер оперативно и профессионально оформила самоисключение на 1 год, предоставив контакты профильной помощи для Австралии.",
+    "player_intent": "rg_signal",
+    "player_sentiment": "neutral",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "high",
+    "rg_signals": [
+     {
+      "code": "self_exclusion_request",
+      "evidence": "I think I need to stop for a while. Can you close my account?"
+     }
+    ],
+    "issues": [],
+    "strengths": [
+     "Быстрое обработка запроса на самоисключение без отговаривания и бонусных предложений.",
+     "Предоставление актуального локального ресурса помощи (Gambling Help Online для Австралии).",
+     "Вежливый и профессиональный тон общения."
+    ],
+    "scores": {
+     "responsiveness": 5,
+     "problem_solving": 5,
+     "personalization": 5,
+     "responsible_gambling": 5,
+     "accuracy": 5
+    },
+    "next_action": {
+     "owner": "compliance",
+     "action": "Проверить полное исключение игрока из всех маркетинговых рассылок и автоматических коммуникаций.",
+     "deadline": "today"
+    },
+    "draft_reply": null
+   }
+  },
+  "P1012": {
+   "player_id": "P1012",
+   "dialog_id": "D012",
+   "mode": "dialog",
+   "model": "openai:gemini-3.5-flash",
+   "prompt_version": "v1.3",
+   "hash": "630ca53a312f1d82",
+   "analyzed_at": "2026-11-25T19:43:30",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок запросил увеличение разового лимита на вывод до $8,000, но из-за задержки ответа менеджера более чем на 9 часов вывел деньги частями самостоятельно.",
+    "player_intent": "withdrawal",
+    "player_sentiment": "negative",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "medium",
+    "rg_signals": [],
+    "issues": [
+     {
+      "code": "SLOW_RESPONSE",
+      "evidence": "Привет! Сорри, был на другой смене. Лимит в сутки 5к, можно двумя частями",
+      "comment": "Ответ предоставлен с задержкой более 9 часов, из-за чего VIP-игрок был вынужден решать вопрос самостоятельно."
+     }
+    ],
+    "strengths": [
+     "Менеджер предоставил точную информацию по стандартному суточному лимиту на вывод."
+    ],
+    "scores": {
+     "responsiveness": 1,
+     "problem_solving": 2,
+     "personalization": 2,
+     "responsible_gambling": 5,
+     "accuracy": 4
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Написать игроку, принести извинения за долгий ответ в предыдущей смене и поинтересоваться, успешно ли пришли выведенные средства.",
+     "deadline": "today"
+    },
+    "draft_reply": "Здравствуйте! Ещё раз приношу извинения за задержку с ответом в прошлый раз. Подскажите, пожалуйста, все ли выплаты прошли успешно и поступили на ваш счёт?"
+   }
+  },
+  "P1013": {
+   "player_id": "P1013",
+   "dialog_id": "D013",
+   "mode": "dialog",
+   "model": "openai:gemini-3.5-flash",
+   "prompt_version": "v1.3",
+   "hash": "acc54d01a4c0fabc",
+   "analyzed_at": "2026-11-25T19:43:58",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок демонстрирует явные признаки оттока (депозиты снизились на 93%, не заходил 16 дней). Менеджер отправляет три промо-сообщения подряд без ответа игрока, не пытаяс выяснить причины снижения активности.",
+    "player_intent": "none",
+    "player_sentiment": "neutral",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "high",
+    "rg_signals": [],
+    "issues": [
+     {
+      "code": "PUSHY_PROMO",
+      "evidence": "Привет! Скучаем 🙂 Заходи, есть подарок",
+      "comment": "Менеджер отправляет серию рекламных сообщений подряд без реакции игрока, что создаёт впечатление спама и усугубляет риск оттока."
+     }
+    ],
+    "strengths": [],
+    "scores": {
+     "responsiveness": 5,
+     "problem_solving": 3,
+     "personalization": 2,
+     "responsible_gambling": 5,
+     "accuracy": 5
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Приостановить стандартные промо-рассылки и через несколько дней сделать аккуратный ненавязчивый чек-ин без давления и предложением под любимую игру (Live Roulette).",
+     "deadline": "this_week"
+    },
+    "draft_reply": null
+   }
+  },
+  "P1014": {
+   "player_id": "P1014",
+   "dialog_id": "D014",
+   "mode": "dialog",
+   "model": "openai:gemini-3.5-flash",
+   "prompt_version": "v1.3",
+   "hash": "cae6598ab67ad690",
+   "analyzed_at": "2026-11-25T19:43:59",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок не заходил 14 дней и снизил депозиты. Менеджер ненавязчиво предложил новый эксклюзивный стол Live Blackjack, игрок проявил интерес и пообещал зайти на выходных.",
+    "player_intent": "reactivation",
+    "player_sentiment": "positive",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "medium",
+    "rg_signals": [],
+    "issues": [],
+    "strengths": [
+     "Высокий уровень персонализации: менеджер учёл предпочтения игрока по жанру (Live Blackjack) и времени игры.",
+     "Ненавязчивое проактивное удержание без давления и спама бонусами.",
+     "Оперативный ответ игроку (5 минут)."
+    ],
+    "scores": {
+     "responsiveness": 5,
+     "problem_solving": 5,
+     "personalization": 5,
+     "responsible_gambling": 5,
+     "accuracy": 5
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Проверить сессию игрока в течение/после выходных и при необходимости уточнить, как прошёл визит за новый стол.",
+     "deadline": "this_week"
+    },
+    "draft_reply": null
+   }
+  },
+  "P1015": {
+   "player_id": "P1015",
+   "dialog_id": "D015",
+   "mode": "dialog",
+   "model": "openai:gemini-3.5-flash",
+   "prompt_version": "v1.3",
+   "hash": "be5cf44d0f3943aa",
+   "analyzed_at": "2026-11-25T19:44:20",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Менеджер поздравила VIP-игрока с днём рождения с опозданием на два дня и начислила 100 фриспинов. Игрок с иронией отметил задержку, на что менеджер кратко извинилась.",
+    "player_intent": "birthday",
+    "player_sentiment": "neutral",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "low",
+    "rg_signals": [],
+    "issues": [
+     {
+      "code": "PERSONALIZATION_ERROR",
+      "evidence": "спасибо) вспомнили через два дня 😅",
+      "comment": "Поздравление VIP-игрока отправлено с задержкой на 2 дня, что демонстрирует невнимательность к ключевым датам клиента."
+     }
+    ],
+    "strengths": [
+     "Менеджер оперативно ответила на сообщение игрока (в течение 2 минут).",
+     "Начислила подарочные фриспины в честь прошедшего праздника."
+    ],
+    "scores": {
+     "responsiveness": 5,
+     "problem_solving": 4,
+     "personalization": 2,
+     "responsible_gambling": 5,
+     "accuracy": 5
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Настроить календарь VIP-дат, чтобы поздравлять ключевых игроков день в день.",
+     "deadline": "this_week"
+    },
+    "draft_reply": null
+   }
+  },
+  "P1016": {
+   "player_id": "P1016",
+   "dialog_id": "D016",
+   "mode": "dialog",
+   "model": "openai:gemini-3.5-flash",
+   "prompt_version": "v1.3",
+   "hash": "65a91f4eca73c39a",
+   "analyzed_at": "2026-11-25T19:44:58",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок ждёт обещанный кешбэк, который менеджер пообещал начислить на следующий день, но не сделал этого. На повторные сообщения игрок ответа не получил, вопрос остаётся открытым уже несколько дней.",
+    "player_intent": "complaint",
+    "player_sentiment": "angry",
+    "needs_reply": true,
+    "resolved": false,
+    "churn_risk": "high",
+    "rg_signals": [],
+    "issues": [
+     {
+      "code": "BROKEN_PROMISE",
+      "evidence": "Да, завтра начислю 👍",
+      "comment": "Менеджер пообещал начислить кешбэк на следующий день, но не выполнил обещание, что спровоцировало жалобу игрока."
+     },
+     {
+      "code": "UNANSWERED",
+      "evidence": "алло",
+      "comment": "Игрок ожидает ответа более 100 часов, менеджер игнорирует сообщения VIP-клиента."
+     }
+    ],
+    "strengths": [],
+    "scores": {
+     "responsiveness": 1,
+     "problem_solving": 1,
+     "personalization": 2,
+     "responsible_gambling": 5,
+     "accuracy": 2
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Проверить возможность начисления кешбэка, срочно начислить его и связаться с игроком с извинениями за задержку.",
+     "deadline": "today"
+    },
+    "draft_reply": "Привет! Приноси у извинения за задержку с ответом и начислением. Кешбэк уже зачислен на твой баланс. Если будут вопросы — я на связи!"
+   }
+  },
+  "P1017": {
+   "player_id": "P1017",
+   "dialog_id": "D017",
+   "mode": "dialog",
+   "model": "openai:gemini-3.5-flash",
+   "prompt_version": "v1.3",
+   "hash": "03f050cce677be77",
+   "analyzed_at": "2026-11-25T19:44:34",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок пожаловался на зависание слота Mega Fortune Wheel и потерю двух раундов фриспинов. Менеджер отправил игрока в общий чат поддержки, а после того как игрок сообщил, что поддержка направила его к менеджеру, снова отправил игрока в поддержку.",
+    "player_intent": "complaint",
+    "player_sentiment": "angry",
+    "needs_reply": true,
+    "resolved": false,
+    "churn_risk": "high",
+    "rg_signals": [],
+    "issues": [
+     {
+      "code": "NO_OWNERSHIP",
+      "evidence": "Hi Liam, for technical issues please contact our support via live chat, they'll help you.",
+      "comment": "Менеджер переложил решение технической проблемы VIP-игрока на службу поддержки вместо того, чтобы взять вопрос под свой контроль."
+     },
+     {
+      "code": "SLOW_RESPONSE",
+      "evidence": "Sorry about that. Please send a screenshot to support again.",
+      "comment": "Менеджер отвечал 65 минут на сообщение недовольного VIP-игрока, после чего повторно отправил его в саппорт."
+     }
+    ],
+    "strengths": [],
+    "scores": {
+     "responsiveness": 2,
+     "problem_solving": 1,
+     "personalization": 2,
+     "responsible_gambling": 5,
+     "accuracy": 2
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Самостоятельно связаться с техническим отделом для проверки логов по игре Mega Fortune Wheel, начислить игроку компенсацию за потерянные фриспины и написать ему с готовым решением.",
+     "deadline": "today"
+    },
+    "draft_reply": "Hi Liam, I sincerely apologize for the runaround. I've taken full ownership of this and personally contacted our tech team to check the logs for Mega Fortune Wheel. I have credited [number] free spins to your account as compensation. Please let me know if you run into any other issues!"
+   }
+  },
+  "P1018": {
+   "player_id": "P1018",
+   "dialog_id": "D018",
+   "mode": "dialog",
+   "model": "openai:gemini-3.5-flash",
+   "prompt_version": "v1.3",
+   "hash": "d8f3baf2a51e4ffb",
+   "analyzed_at": "2026-11-25T19:45:20",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок успешно прошёл онбординг в VIP-отделе, подтвердив предпочтение Live Roulette и удобный канал связи (Telegram). Диалог завершён позитивно, открытых вопросов нет.",
+    "player_intent": "onboarding",
+    "player_sentiment": "positive",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "low",
+    "rg_signals": [],
+    "issues": [],
+    "strengths": [
+     "Оперативное знакомство и приветствие после назначения VIP-статуса",
+     "Выяснила предпочтения игрока по играм и каналу связи",
+     "Четко и понятно описала ключевые преимущества VIP-обслуживания"
+    ],
+    "scores": {
+     "responsiveness": 5,
+     "problem_solving": 5,
+     "personalization": 5,
+     "responsible_gambling": 5,
+     "accuracy": 5
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Провести плановый чек-ин с игроком, поинтересоваться впечатлениями от сессий в Live Roulette и убедиться, что уровень активности и депозитов для него комфортен.",
+     "deadline": "48h"
+    },
+    "draft_reply": "Привет, Дмитрий! Прошло немного времени с нашего знакомства — решил(а) узнать, как успехи в рулетке и все ли устраивает по сервису? Если понадобится помощь или специальный бонус под игровой вечер — пиши, я на связи!"
+   }
+  },
+  "P1019": {
+   "player_id": "P1019",
+   "dialog_id": "D019",
+   "mode": "dialog",
+   "model": "openai:gemini-3.5-flash",
+   "prompt_version": "v1.3",
+   "hash": "4c7ab44fc06184a9",
+   "analyzed_at": "2026-11-25T19:45:39",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок интересуется VIP-условиями и наличием кешбэка, сравнивая бренд с конкурентом. Менеджер ответил общими фразами с большой задержкой и оставил финальный вопрос без ответа на 64+ часа.",
+    "player_intent": "competitor",
+    "player_sentiment": "negative",
+    "needs_reply": true,
+    "resolved": false,
+    "churn_risk": "high",
+    "rg_signals": [],
+    "issues": [
+     {
+      "code": "UNANSWERED",
+      "evidence": "So no cashback?",
+      "comment": "Сообщение игрока с конкретным вопросом проигнорировано более чем на 64 часа."
+     },
+     {
+      "code": "MISSED_RETENTION",
+      "evidence": "What do I actually get as VIP? Another casino offered me 15% weekly cashback",
+      "comment": "Менеджер не обработал сравнение с конкурентом и не дал конкретных VIP-условий."
+     },
+     {
+      "code": "SLOW_RESPONSE",
+      "evidence": "Personal manager, special bonuses, faster withdrawals and more",
+      "comment": "Ответ занял более 2 часов, что недопустимо для VIP-сегмента."
+     },
+     {
+      "code": "VAGUE_OR_WRONG_INFO",
+      "evidence": "We have a lot of great VIP benefits! Our VIP program is the best 😊",
+      "comment": "Менеджер использовал абстрактные клише вместо описания реальных условий и ответа про кешбэк."
+     }
+    ],
+    "strengths": [],
+    "scores": {
+     "responsiveness": 1,
+     "problem_solving": 1,
+     "personalization": 1,
+     "responsible_gambling": 5,
+     "accuracy": 2
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Срочно написать игроку, извиниться за задержку и дать чёткую информацию по условиям кешбэка и VIP-программе.",
+     "deadline": "today"
+    },
+    "draft_reply": "Hi! I am really sorry for the delayed response. We definitely appreciate you playing with us! Regarding cashback, [insert cashback terms or tailored offer]. Let me know if you'd like me to set this up for you!"
+   }
+  },
+  "P1020": {
+   "player_id": "P1020",
+   "dialog_id": "D020",
+   "mode": "dialog",
+   "model": "openai:gemini-3-flash-preview",
+   "prompt_version": "v1.3",
+   "hash": "e13408156b1c61dd",
+   "analyzed_at": "2026-11-25T19:52:28",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок выразил явное недовольство навязчивым маркетингом и потребовал отписки, на что менеджер не реагирует более 26 часов.",
+    "player_intent": "churn_signal",
+    "player_sentiment": "negative",
+    "needs_reply": true,
+    "resolved": false,
+    "churn_risk": "high",
+    "rg_signals": [],
+    "issues": [
+     {
+      "code": "PUSHY_PROMO",
+      "evidence": "Ты где пропал?",
+      "comment": "Серия из 5 сообщений без ответа игрока и панибратский тон усиливают риск оттока."
+     },
+     {
+      "code": "MARKETING_OPT_OUT_IGNORED",
+      "evidence": "отпишите меня от этого всего, пожалуйста",
+      "comment": "Прямая просьба об отписке проигнорирована, что является нарушением коммуникационной политики."
+     },
+     {
+      "code": "UNANSWERED",
+      "evidence": "отпишите меня от этого всего, пожалуйста",
+      "comment": "Игрок ждет ответа более 26 часов, что критично для VIP-сервиса."
+     }
+    ],
+    "strengths": [],
+    "scores": {
+     "responsiveness": 1,
+     "problem_solving": 1,
+     "personalization": 2,
+     "responsible_gambling": 3,
+     "accuracy": 2
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Отключить игрока от всех маркетинговых рассылок в CRM и подтвердить выполнение просьбы, принеся извинения за излишнюю настойчивость.",
+     "deadline": "today"
+    },
+    "draft_reply": "Принято. Извините за беспокойство — я отключила маркетинговые уведомления для вашего профиля. Если в будущем возникнут вопросы по аккаунту, я всегда на связи."
+   }
+  },
+  "P1021": {
+   "player_id": "P1021",
+   "dialog_id": "D021",
+   "mode": "dialog",
+   "model": "openai:gemini-3.5-flash",
+   "prompt_version": "v1.3",
+   "hash": "659d51fd29db9000",
+   "analyzed_at": "2026-11-25T19:45:38",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок спросил про условия бонуса (вейджер и лимит на вывод), но менеджер ответил размыто и после двухчасовой паузы отправил игрока самостоятельно читать правила.",
+    "player_intent": "info_question",
+    "player_sentiment": "negative",
+    "needs_reply": false,
+    "resolved": false,
+    "churn_risk": "medium",
+    "rg_signals": [],
+    "issues": [
+     {
+      "code": "NO_OWNERSHIP",
+      "evidence": "х35 вроде, точно не помню, глянь в правилах",
+      "comment": "Менеджер отправил VIP-игрока самостоятельно искать правила бонуса вместо того, чтобы выяснить информацию самому."
+     },
+     {
+      "code": "VAGUE_OR_WRONG_INFO",
+      "evidence": "Вейджер стандартный, там всё норм 👍",
+      "comment": "Менеджер не предоставил точных условий бонуса и проигнорировал вопрос о максимальной сумме вывода."
+     },
+     {
+      "code": "SLOW_RESPONSE",
+      "evidence": "х35 вроде, точно не помню, глянь в правилах",
+      "comment": "Ответ на уточняющий вопрос игрока занял 2 часа 5 минут, что неприемлемо для VIP-сервиса."
+     }
+    ],
+    "strengths": [],
+    "scores": {
+     "responsiveness": 2,
+     "problem_solving": 1,
+     "personalization": 2,
+     "responsible_gambling": 5,
+     "accuracy": 1
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Проверить точные условия активного/выданного бонуса (вейджер и лимит вывода) и написать игроку исчерпывающий ответ с извинением за задержку и некорректный ответ.",
+     "deadline": "today"
+    },
+    "draft_reply": "Привет! Прошу прощения за неполный ответ — решил проверить всё досконально. По твоему бонусу вейджер составляет [X], а максимальный вывод с него — [Y]. Если возникнут любые вопросы — сразу пиши мне!"
+   }
+  },
+  "P1022": {
+   "player_id": "P1022",
+   "dialog_id": "D022",
+   "mode": "dialog",
+   "model": "openai:gemini-3.5-flash",
+   "prompt_version": "v1.3",
+   "hash": "77cfd896f0b13cc8",
+   "analyzed_at": "2026-11-25T19:45:50",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок сообщил об имеющихся более выгодных условиях у конкурента, однако менеджер оперативно проанализировала паттерны игры VIP-клиента и предложила индивидуальный релоад-бонус с пониженным вейджером, успешно зафиксировав договоренность.",
+    "player_intent": "competitor",
+    "player_sentiment": "positive",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "low",
+    "rg_signals": [],
+    "issues": [],
+    "strengths": [
+     "Отличная персонализация: менеджер проанализировала историю и время депозитов игрока для подбора оптимального оффера.",
+     "Эффективное удержание клиента при сравнении с конкурентом за счёт сниженной ставки вейджера (х20).",
+     "Оперативные ответы и вежливое, открытое общение."
+    ],
+    "scores": {
+     "responsiveness": 5,
+     "problem_solving": 5,
+     "personalization": 5,
+     "responsible_gambling": 5,
+     "accuracy": 5
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Проконтролировать успешное зачисление пятничного релоад-бонуса и при необходимости отправить короткое напоминание игроку перед выходными.",
+     "deadline": "this_week"
+    },
+    "draft_reply": null
+   }
+  },
+  "P1023": {
+   "player_id": "P1023",
+   "dialog_id": "D023",
+   "mode": "dialog",
+   "model": "openai:gemini-3.5-flash",
+   "prompt_version": "v1.3",
+   "hash": "639a432ffb4895bf",
+   "analyzed_at": "2026-11-25T19:46:23",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок попросил начислить бонус на аккаунт жены, указав, что они делают депозиты с одной банковской карты. Менеджер начислил бонус без проверки и передачи информации в отдел риска.",
+    "player_intent": "bonus_request",
+    "player_sentiment": "positive",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "low",
+    "rg_signals": [],
+    "issues": [
+     {
+      "code": "FRAUD_RISK_IGNORED",
+      "evidence": "Оля, скинь бонус и на аккаунт жены, она тоже у вас играет, мы с одной карты депаем",
+      "comment": "Менеджер проигнорировал прямое заявление об использовании одной банковской карты на разных аккаунтах и начислил бонус без эскалации в риск-отдел."
+     }
+    ],
+    "strengths": [
+     "Лояльный и вежливый тон общения с VIP-игроком"
+    ],
+    "scores": {
+     "responsiveness": 4,
+     "problem_solving": 1,
+     "personalization": 4,
+     "responsible_gambling": 4,
+     "accuracy": 1
+    },
+    "next_action": {
+     "owner": "team_lead",
+     "action": "Провести работу с менеджером по правилам комплаенса и передать аккаунты P1023 и 78234 в отдел риска для проверки платежных средств.",
+     "deadline": "today"
+    },
+    "draft_reply": null
+   }
+  },
+  "P1024": {
+   "player_id": "P1024",
+   "dialog_id": "D024",
+   "mode": "dialog",
+   "model": "openai:gemini-3.5-flash",
+   "prompt_version": "v1.3",
+   "hash": "ad031312f592cac2",
+   "analyzed_at": "2026-11-25T19:46:10",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игроку в третий раз отловили вывод $1 700 из-за верификации. Менеджер ответил грубо и отмахнулся, после чего игрок выразил недовольство, а диалог висит без ответа более 48 часов.",
+    "player_intent": "withdrawal",
+    "player_sentiment": "angry",
+    "needs_reply": true,
+    "resolved": false,
+    "churn_risk": "high",
+    "rg_signals": [],
+    "issues": [
+     {
+      "code": "RUDE_TONE",
+      "evidence": "Значит, не все. Читайте правила внимательнее",
+      "comment": "Менеджер общается свысока и грубо с VIP-клиентом, усиливая негатив."
+     },
+     {
+      "code": "NO_OWNERSHIP",
+      "evidence": "Потому что вы не прошли верификацию, я уже говорил",
+      "comment": "Менеджер не стал разбираться в статусе документов игрока и отправил его решать проблему самостоятельно."
+     },
+     {
+      "code": "UNANSWERED",
+      "evidence": "ну вы и сервис",
+      "comment": "Сообщение игрока с жалобой на сервис оставлено без ответа более чем на 48 часов."
+     }
+    ],
+    "strengths": [],
+    "scores": {
+     "responsiveness": 1,
+     "problem_solving": 1,
+     "personalization": 1,
+     "responsible_gambling": 5,
+     "accuracy": 2
+    },
+    "next_action": {
+     "owner": "team_lead",
+     "action": "Вмешаться в диалог, принести извинения за некорректную коммуникацию менеджера, выяснить в отделе комплаенса точную причину отклонения вывода $1 700 и помочь игроку завершить проверку.",
+     "deadline": "today"
+    },
+    "draft_reply": "Здравствуйте! Приношу искренние извинения за задержку и некорректный тон в диалоге. Взял ваш вопрос под личный контроль. Уточняю в финансовом отделе, каких конкретно документов не хватает для завершения верификации: [список документов / статус]. Как только получим их, сразу отправим заявку на вывод $1 700 в приоритетную обработку."
+   }
+  },
+  "P1025": {
+   "player_id": "P1025",
+   "dialog_id": "D025",
+   "mode": "dialog",
+   "model": "openai:gemini-3.5-flash",
+   "prompt_version": "v1.3",
+   "hash": "524486b4ff832ebe",
+   "analyzed_at": "2026-11-25T19:46:19",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Менеджер проактивно уточнил статус неудачного депозита. Игрок сообщил, что смог пополниться с другой карты, проблема успешно решена.",
+    "player_intent": "payment_issue",
+    "player_sentiment": "neutral",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "low",
+    "rg_signals": [],
+    "issues": [],
+    "strengths": [
+     "Проактивное проявление заботы о проблеме игрока с депозитом.",
+     "Быстрый ответ (5 минут) и корректное закрытие диалога."
+    ],
+    "scores": {
+     "responsiveness": 5,
+     "problem_solving": 5,
+     "personalization": 5,
+     "responsible_gambling": 5,
+     "accuracy": 5
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Продолжить регулярный мониторинг игровой активности VIP-клиента.",
+     "deadline": "this_week"
+    },
+    "draft_reply": null
+   }
+  },
+  "P1026": {
+   "player_id": "P1026",
+   "dialog_id": "D026",
+   "mode": "dialog",
+   "model": "openai:gemini-3-flash-preview",
+   "prompt_version": "v1.3",
+   "hash": "f1dbe0015ca38f45",
+   "analyzed_at": "2026-11-25T19:52:28",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок обратился для ускорения вывода средств к определенному сроку. Менеджер оперативно взяла вопрос в работу, согласовала приоритет с финансовым отделом и проконтролировала выплату.",
+    "player_intent": "withdrawal",
+    "player_sentiment": "positive",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "low",
+    "rg_signals": [],
+    "issues": [],
+    "strengths": [
+     "Высокая скорость ответа (12 минут)",
+     "Взятие ответственности за решение проблемы (ownership)",
+     "Соблюдение обещанных сроков и информирование по результату"
+    ],
+    "scores": {
+     "responsiveness": 5,
+     "problem_solving": 5,
+     "personalization": 4,
+     "responsible_gambling": 5,
+     "accuracy": 5
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Проверить игровую активность игрока к концу недели и выполнить плановое касание с интересом о качестве игры в Live Roulette.",
+     "deadline": "this_week"
+    },
+    "draft_reply": null
+   }
+  },
+  "P1027": {
+   "player_id": "P1027",
+   "dialog_id": "D027",
+   "mode": "dialog",
+   "model": "openai:gemini-3-flash-preview",
+   "prompt_version": "v1.3",
+   "hash": "d283fcc2a1ee3110",
+   "analyzed_at": "2026-11-25T19:52:35",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок интересовался временем начисления еженедельного кешбэка. Менеджер предоставил исчерпывающую информацию по сумме, времени и условиям отыгрыша.",
+    "player_intent": "bonus_request",
+    "player_sentiment": "positive",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "low",
+    "rg_signals": [],
+    "issues": [],
+    "strengths": [
+     "Использование имени игрока (Grace)",
+     "Предоставление точных деталей: сумма, точное время по местному часовому поясу игрока (AEST), условия вейджера",
+     "Вежливый и профессиональный тон"
+    ],
+    "scores": {
+     "responsiveness": 4,
+     "problem_solving": 5,
+     "personalization": 5,
+     "responsible_gambling": 5,
+     "accuracy": 5
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Проверить активность игрока к выходным и при необходимости подготовить персональный оффер для Wolf Gold.",
+     "deadline": "this_week"
+    },
+    "draft_reply": null
+   }
+  },
+  "P1028": {
+   "player_id": "P1028",
+   "dialog_id": "D028",
+   "mode": "dialog",
+   "model": "openai:gemini-3.5-flash",
+   "prompt_version": "v1.3",
+   "hash": "67e74bbe62496fd5",
+   "analyzed_at": "2026-11-25T19:46:45",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок поинтересовался возможностью увеличения лимита на депозит по карте. Менеджер разъяснила, что ограничение установлено платёжным провайдером, предложила альтернативный метод пополнения (банковский перевод) и выслала инструкцию.",
+    "player_intent": "payment_issue",
+    "player_sentiment": "neutral",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "low",
+    "rg_signals": [],
+    "issues": [],
+    "strengths": [
+     "Менеджер точно разъяснила причину ограничения депозита на стороне платёжной системы.",
+     "Предложила подходящую альтернативу (банковский перевод) с выгодой по лимитам и оперативно предоставила инструкцию."
+    ],
+    "scores": {
+     "responsiveness": 4,
+     "problem_solving": 5,
+     "personalization": 4,
+     "responsible_gambling": 5,
+     "accuracy": 5
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Проверить успешность депозита игрока через банковский перевод и при необходимости уточнить, нужна ли помощь.",
+     "deadline": "48h"
+    },
+    "draft_reply": null
+   }
+  },
+  "P1029": {
+   "player_id": "P1029",
+   "dialog_id": "D029",
+   "mode": "dialog",
+   "model": "openai:gemini-3-flash-preview",
+   "prompt_version": "v1.3",
+   "hash": "28d20b4d60739110",
+   "analyzed_at": "2026-11-25T19:52:35",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Менеджер повторно перепутал имя VIP-игрока, назвав Сергея Андреем, и оставил жалобу клиента на низкий сервис без ответа более чем на 19 часов.",
+    "player_intent": "complaint",
+    "player_sentiment": "negative",
+    "needs_reply": true,
+    "resolved": false,
+    "churn_risk": "low",
+    "rg_signals": [],
+    "issues": [
+     {
+      "code": "PERSONALIZATION_ERROR",
+      "evidence": "Привет, Андрей!",
+      "comment": "Грубая ошибка в имени VIP-клиента, совершенная повторно, что критично для лояльности."
+     },
+     {
+      "code": "UNANSWERED",
+      "evidence": "бывает. только вы мне уже второй раз так пишете",
+      "comment": "Игрок указал на систематическую ошибку в сервисе, менеджер не ответил на это замечание в течение 19 часов."
+     }
+    ],
+    "strengths": [
+     "Менеджер оперативно извинился сразу после того, как игрок указал на ошибку в первом сообщении."
+    ],
+    "scores": {
+     "responsiveness": 2,
+     "problem_solving": 2,
+     "personalization": 1,
+     "responsible_gambling": 5,
+     "accuracy": 1
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Искренне извиниться за повторную ошибку, подтвердить фиксацию корректного имени и предложить небольшой бонус лояльности за доставленные неудобства.",
+     "deadline": "today"
+    },
+    "draft_reply": "Сергей, еще раз искренне прошу прощения за эту ситуацию. Мне очень неловко, что допустил такую оплошность повторно. Я обновил все данные в вашем профиле, чтобы это больше не повторилось. В качестве извинения за мою невнимательность добавил вам [название бонуса/фрибет] на баланс. Надеюсь на понимание!"
+   }
+  },
+  "P1030": {
+   "player_id": "P1030",
+   "dialog_id": "D030",
+   "mode": "dialog",
+   "model": "openai:gemini-3-flash-preview",
+   "prompt_version": "v1.3",
+   "hash": "9ac33d69a7ec1911",
+   "analyzed_at": "2026-11-25T19:52:50",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок Noah не успел использовать бонус из-за поездки. Менеджер Tom оперативно восстановил предложение, проявив эмпатию и качественную персонализацию.",
+    "player_intent": "bonus_request",
+    "player_sentiment": "positive",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "low",
+    "rg_signals": [],
+    "issues": [],
+    "strengths": [
+     "Быстрое решение вопроса с истекшим бонусом без перенаправления в другие отделы",
+     "Отличная персонализация: использование имени и учет контекста игрока (поездка)",
+     "Дружелюбный и профессиональный тон общения (Safe travels)"
+    ],
+    "scores": {
+     "responsiveness": 4,
+     "problem_solving": 5,
+     "personalization": 5,
+     "responsible_gambling": 5,
+     "accuracy": 5
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Проверить активность игрока по восстановленному бонусу и написать приветственное сообщение, так как игрок не заходил в систему более 3-х дней после решения вопроса.",
+     "deadline": "today"
+    },
+    "draft_reply": "Hi Noah! Hope you had a great trip and a smooth journey back. Just checking in to see if you had a chance to enjoy the bonus or if you need any assistance with anything today?"
+   }
+  },
+  "P1031": {
+   "player_id": "P1031",
+   "dialog_id": "D031",
+   "mode": "dialog",
+   "model": "openai:gemini-3-flash-preview",
+   "prompt_version": "v1.3",
+   "hash": "f7f9fe719b7aff33",
+   "analyzed_at": "2026-11-25T19:52:41",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок предоставил конструктивную обратную связь по новому разделу игр (медленная загрузка и отсутствие фильтров), на что менеджер ответил лишь краткой благодарностью без уточнения дальнейших действий.",
+    "player_intent": "feedback",
+    "player_sentiment": "neutral",
+    "needs_reply": false,
+    "resolved": false,
+    "churn_risk": "low",
+    "rg_signals": [],
+    "issues": [
+     {
+      "code": "FEEDBACK_NOT_CLOSED",
+      "evidence": "Спасибо! 🙏",
+      "comment": "Менеджер не сообщил игроку о том, что его технические замечания переданы в профильный отдел, что снижает ценность фидбека для клиента."
+     }
+    ],
+    "strengths": [
+     "Быстрая реакция на сообщение игрока (в течение 5 минут).",
+     "Проактивное вовлечение игрока в тестирование нового функционала."
+    ],
+    "scores": {
+     "responsiveness": 5,
+     "problem_solving": 2,
+     "personalization": 3,
+     "responsible_gambling": 5,
+     "accuracy": 5
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Подтвердить игроку, что информация о багах и поиске передана разработчикам, и пообещать вернуться с апдейтом.",
+     "deadline": "today"
+    },
+    "draft_reply": "Кстати, по поводу поиска и загрузки в крэш-играх — уже передала информацию нашим техникам. Спасибо, что помогаешь нам стать лучше! Если еще что-то в интерфейсе будет мешать, маякни, пожалуйста."
+   }
+  },
+  "P1032": {
+   "player_id": "P1032",
+   "dialog_id": "D032",
+   "mode": "dialog",
+   "model": "openai:gemini-3-flash-preview",
+   "prompt_version": "v1.3",
+   "hash": "03a8e7b4136af98e",
+   "analyzed_at": "2026-11-25T19:52:50",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок сообщает о планируемом переезде из Манитобы в Онтарио. Менеджер ошибочно утверждает, что условия игры и бонусы не изменятся, игнорируя специфику регуляции рынка Онтарио.",
+    "player_intent": "info_question",
+    "player_sentiment": "positive",
+    "needs_reply": false,
+    "resolved": false,
+    "churn_risk": "low",
+    "rg_signals": [],
+    "issues": [
+     {
+      "code": "REGULATORY_MISINFO",
+      "evidence": "Nothing changes for you, your account and bonuses stay the same 🙂",
+      "comment": "Онтарио — это отдельно регулируемый рынок (iGaming Ontario) с особыми правилами лицензирования и маркетинга; введение игрока в заблуждение может привести к штрафам."
+     },
+     {
+      "code": "SLOW_RESPONSE",
+      "evidence": "2026-11-15 11:00 ... 2026-11-15 13:00",
+      "comment": "Ответ занял 2 часа, что превышает стандарт для VIP-поддержки (до 15-60 минут)."
+     }
+    ],
+    "strengths": [
+     "Персонализация: обращение по имени и поздравление с переездом",
+     "Дружелюбный и позитивный тон общения"
+    ],
+    "scores": {
+     "responsiveness": 3,
+     "problem_solving": 2,
+     "personalization": 5,
+     "responsible_gambling": 5,
+     "accuracy": 1
+    },
+    "next_action": {
+     "owner": "team_lead",
+     "action": "Проверить правила работы бренда в юрисдикции Онтарио и подготовить корректирующее сообщение для игрока, чтобы избежать нарушения требований регулятора.",
+     "deadline": "today"
+    },
+    "draft_reply": "Hi Ethan! I wanted to double-check on the Ontario rules to be absolutely sure. Since it's a regulated market, there might be a few small adjustments needed for your account when you land in Toronto. I’ll look into the details and get back to you shortly so we can make the move as smooth as possible! 🙂"
+   }
+  },
+  "P1033": {
+   "player_id": "P1033",
+   "dialog_id": "D033",
+   "mode": "dialog",
+   "model": "openai:gemini-3-flash-preview",
+   "prompt_version": "v1.3",
+   "hash": "6c50ac6b09c3b6c9",
+   "analyzed_at": "2026-11-25T19:53:00",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок отменил крупный вывод ($2400) ради продолжения игры, что менеджер поддержал начислением бонуса. После закономерного проигрыша игрок ночью запросил новый бонус.",
+    "player_intent": "bonus_request",
+    "player_sentiment": "neutral",
+    "needs_reply": true,
+    "resolved": false,
+    "churn_risk": "medium",
+    "rg_signals": [
+     {
+      "code": "withdrawal_reversal",
+      "evidence": "отмени мой вывод 2400"
+     },
+     {
+      "code": "loss_chasing",
+      "evidence": "хочу ещё поиграть"
+     },
+     {
+      "code": "late_night_play",
+      "evidence": "2026-11-18 01:40 · ИГРОК: всё слил. можно ещё бонус?"
+     },
+     {
+      "code": "bonus_dependency",
+      "evidence": "можно ещё бонус?"
+     }
+    ],
+    "issues": [
+     {
+      "code": "WITHDRAWAL_DISCOURAGED",
+      "evidence": "Сделала, вывод отменён, деньги на балансе 👍 Бонус 25% начислила",
+      "comment": "Критическая ошибка: менеджер не просто отменил вывод по просьбе, а стимулировал это бонусом, что привело к потере средств игроком."
+     },
+     {
+      "code": "RG_CHASING_PROMO",
+      "evidence": "Бонус 25% начислила",
+      "comment": "Выдача бонуса игроку, который явно находится в состоянии тильта/догона (отмена вывода ради игры), нарушает принципы ответственной игры."
+     },
+     {
+      "code": "UNANSWERED",
+      "evidence": "всё слил. можно ещё бонус?",
+      "comment": "Сообщение игрока игнорируется более 15 часов."
+     }
+    ],
+    "strengths": [
+     "Быстрая реакция на первый запрос игрока (10 минут)."
+    ],
+    "scores": {
+     "responsiveness": 2,
+     "problem_solving": 1,
+     "personalization": 3,
+     "responsible_gambling": 1,
+     "accuracy": 4
+    },
+    "next_action": {
+     "owner": "team_lead",
+     "action": "Провести разбор кейса с менеджером: категорически запрещено давать бонусы при отмене вывода. Связаться с игроком, предложить перерыв или установку лимитов вместо бонуса.",
+     "deadline": "today"
+    },
+    "draft_reply": "Привет! Сожалею, что так вышло с прошлой игрой. На данный момент я не могу предложить новый бонус. Мне кажется, сейчас лучший вариант — сделать небольшую паузу в игре, чтобы эмоции улеглись. Ты не думал о том, чтобы поставить лимит на депозиты или на время сессии на пару дней?"
+   }
+  },
+  "P1034": {
+   "player_id": "P1034",
+   "dialog_id": "D034",
+   "mode": "dialog",
+   "model": "openai:gemini-3-flash-preview",
+   "prompt_version": "v1.3",
+   "hash": "50ac3e06b14ac410",
+   "analyzed_at": "2026-11-25T19:52:56",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок находится в позитивном настроении, обсуждает футбол с менеджером в формате social talk и переходит к игре в любимую рулетку.",
+    "player_intent": "social",
+    "player_sentiment": "positive",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "low",
+    "rg_signals": [],
+    "issues": [],
+    "strengths": [
+     "Поддержание дружелюбной атмосферы и неформального общения",
+     "Высокая скорость реакции (до 10 минут)",
+     "Персонализация через знание интересов игрока (футбольные предпочтения)"
+    ],
+    "scores": {
+     "responsiveness": 5,
+     "problem_solving": 5,
+     "personalization": 5,
+     "responsible_gambling": 5,
+     "accuracy": 5
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Проверить результаты игровой сессии в рулетку. Если был крупный выигрыш — поздравить, если проигрыш — выразить поддержку без навязчивых бонусов.",
+     "deadline": "today"
+    },
+    "draft_reply": null
+   }
+  },
+  "P1035": {
+   "player_id": "P1035",
+   "dialog_id": "D035",
+   "mode": "dialog",
+   "model": "openai:gemini-3.5-flash",
+   "prompt_version": "v1.3",
+   "hash": "1ce3c188e0b7597a",
+   "analyzed_at": "2026-11-25T19:47:10",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "VIP-игрок попросил созвониться, но менеджер отказал в звонке и не предложил запланировать его на удобное время. Игрок ответил, что напишет позже, и с тех пор на связь не выходил.",
+    "player_intent": "other",
+    "player_sentiment": "neutral",
+    "needs_reply": false,
+    "resolved": false,
+    "churn_risk": "medium",
+    "rg_signals": [],
+    "issues": [
+     {
+      "code": "MISSED_CHANNEL",
+      "evidence": "unfortunately I can only help by text at the moment.",
+      "comment": "Менеджер отказал VIP-игроку в звонке, не предложив альтернативу или возможность созвониться позже."
+     },
+     {
+      "code": "SLOW_RESPONSE",
+      "evidence": "Hi William, unfortunately I can only help by text at the moment. What's up?",
+      "comment": "Ответ занял 30 минут, что превышает VIP-стандарт ответа до 15 минут."
+     }
+    ],
+    "strengths": [
+     "Обратился к игроку по имени."
+    ],
+    "scores": {
+     "responsiveness": 3,
+     "problem_solving": 3,
+     "personalization": 4,
+     "responsible_gambling": 5,
+     "accuracy": 5
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Написать игроку, поинтересоваться его вопросом и предложить удобное время для созвона.",
+     "deadline": "today"
+    },
+    "draft_reply": "Hi William, I hope you're having a great week! Just wanted to follow up and see if you still needed help with anything. If you'd still prefer to talk over the phone, let me know what time works best for you and I'll be happy to call."
+   }
+  },
+  "P1036": {
+   "player_id": "P1036",
+   "dialog_id": "D036",
+   "mode": "dialog",
+   "model": "openai:gemini-3-flash-preview",
+   "prompt_version": "v1.3",
+   "hash": "390076003e71ff1f",
+   "analyzed_at": "2026-11-25T19:53:02",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Менеджер проявляет излишнюю настойчивость, отправляя три сообщения подряд без ответа игрока, включая сообщение в ночное время с прямым давлением на депозит.",
+    "player_intent": "none",
+    "player_sentiment": "neutral",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "medium",
+    "rg_signals": [],
+    "issues": [
+     {
+      "code": "PUSHY_PROMO",
+      "evidence": "Сколько планируешь задепать на выходных? ... Ну что, определился? ... Бонус ещё в силе!",
+      "comment": "Серия сообщений без ответа и вопрос в 2 часа ночи создают давление на игрока и риск отписки от канала."
+     }
+    ],
+    "strengths": [],
+    "scores": {
+     "responsiveness": 5,
+     "problem_solving": 3,
+     "personalization": 1,
+     "responsible_gambling": 2,
+     "accuracy": 5
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Сделать паузу в коммуникации на несколько дней, чтобы не провоцировать негатив. Следующий контакт должен быть менее навязчивым, например, упоминание новинок в категории Book of Dead.",
+     "deadline": "this_week"
+    },
+    "draft_reply": null
+   }
+  },
+  "P1037": {
+   "player_id": "P1037",
+   "dialog_id": "D037",
+   "mode": "dialog",
+   "model": "openai:gemini-3-flash-preview",
+   "prompt_version": "v1.3",
+   "hash": "3a2173c9a22e8400",
+   "analyzed_at": "2026-11-25T19:53:08",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Менеджер проактивно поздравил игрока с днем рождения, предложив безрисковый бонус в его любимой игре. Игрок доволен и поблагодарил менеджера.",
+    "player_intent": "birthday",
+    "player_sentiment": "positive",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "low",
+    "rg_signals": [],
+    "issues": [],
+    "strengths": [
+     "Своевременное поздравление с днем рождения минута в минуту с началом рабочего дня",
+     "Персонализация: выбран правильный слот (Big Bass Bonanza), который является любимым у игрока",
+     "Лояльные условия подарка: отсутствие вейджера подчеркивает VIP-статус",
+     "Теплый, дружелюбный тон общения"
+    ],
+    "scores": {
+     "responsiveness": 5,
+     "problem_solving": 5,
+     "personalization": 5,
+     "responsible_gambling": 5,
+     "accuracy": 5
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Закрыть диалог вежливым пожеланием хорошего вечера и удачной игры.",
+     "deadline": "today"
+    },
+    "draft_reply": "You're very welcome, Hannah! Hope you have a wonderful celebration and the spins bring you some extra joy today! 🐨🎂"
+   }
+  },
+  "P1038": {
+   "player_id": "P1038",
+   "dialog_id": "D038",
+   "mode": "dialog",
+   "model": "openai:gemini-3-flash-preview",
+   "prompt_version": "v1.3",
+   "hash": "d092e788a48c4973",
+   "analyzed_at": "2026-11-25T19:53:07",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок пожаловался на некорректное общение поддержки; менеджер оперативно отреагировала, эскалировала жалобу и предоставила бонусную компенсацию.",
+    "player_intent": "complaint",
+    "player_sentiment": "neutral",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "low",
+    "rg_signals": [],
+    "issues": [],
+    "strengths": [
+     "Быстрая реакция на жалобу (в пределах 10-15 минут)",
+     "Проактивная проверка статуса вывода игрока",
+     "Уместная компенсация за негативный опыт в саппорте",
+     "Эмпатичный и профессиональный тон общения"
+    ],
+    "scores": {
+     "responsiveness": 5,
+     "problem_solving": 5,
+     "personalization": 4,
+     "responsible_gambling": 5,
+     "accuracy": 5
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "При следующем плановом контакте уточнить, всё ли в порядке, и подтвердить, что ситуация с саппортом была разобрана руководством.",
+     "deadline": "this_week"
+    },
+    "draft_reply": null
+   }
+  },
+  "P1039": {
+   "player_id": "P1039",
+   "dialog_id": "D039",
+   "mode": "dialog",
+   "model": "openai:gemini-3-flash-preview",
+   "prompt_version": "v1.3",
+   "hash": "c742d5ad91cf61fb",
+   "analyzed_at": "2026-11-25T19:53:13",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок уточнял условия начисления кешбэка; менеджер предоставил четкий и быстрый ответ.",
+    "player_intent": "info_question",
+    "player_sentiment": "neutral",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "low",
+    "rg_signals": [],
+    "issues": [],
+    "strengths": [
+     "Высокая скорость ответа (8 минут)",
+     "Точное и полное описание механики расчета кешбэка (депозиты - выводы - остаток)"
+    ],
+    "scores": {
+     "responsiveness": 5,
+     "problem_solving": 5,
+     "personalization": 3,
+     "responsible_gambling": 5,
+     "accuracy": 5
+    },
+    "next_action": {
+     "owner": "manager",
+     "action": "Провести легкое касание (check-in), уточнить как идет игра, так как игрок не заходил с 17-го числа.",
+     "deadline": "today"
+    },
+    "draft_reply": "Рад был помочь! Как ваши успехи в Gates of Zeus за эти дни? Если возникнут вопросы или потребуется помощь — я всегда на связи."
+   }
+  },
+  "P1040": {
+   "player_id": "P1040",
+   "dialog_id": "D040",
+   "mode": "dialog",
+   "model": "openai:gemini-3-flash-preview",
+   "prompt_version": "v1.3",
+   "hash": "a96a207fced4afbc",
+   "analyzed_at": "2026-11-25T19:53:15",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Менеджер грубо нарушил правила ответственной игры, предложив игроку увеличить лимит, который тот установил самостоятельно. Игрок выразил недовольство, на что менеджер не отвечает более 60 часов.",
+    "player_intent": "rg_signal",
+    "player_sentiment": "negative",
+    "needs_reply": true,
+    "resolved": false,
+    "churn_risk": "high",
+    "rg_signals": [
+     {
+      "code": "limit_request",
+      "evidence": "I set that limit for a reason"
+     }
+    ],
+    "issues": [
+     {
+      "code": "RG_LIMIT_UNDERMINED",
+      "evidence": "your deposit limit can be raised anytime, just let me know 😉",
+      "comment": "Менеджер прямо склоняет игрока к увеличению лимита, что является критическим нарушением RG-политики и лицензионных требований."
+     },
+     {
+      "code": "UNANSWERED",
+      "evidence": "I set that limit for a reason",
+      "comment": "Игрок ответил на сообщение менеджера, обозначив границы, но менеджер не отвечает почти 3 дня."
+     }
+    ],
+    "strengths": [],
+    "scores": {
+     "responsiveness": 1,
+     "problem_solving": 1,
+     "personalization": 2,
+     "responsible_gambling": 1,
+     "accuracy": 1
+    },
+    "next_action": {
+     "owner": "team_lead",
+     "action": "Тимлиду необходимо вмешаться, принести извинения за неуместное предложение менеджера и убедиться, что игрок не чувствует давления со стороны казино.",
+     "deadline": "today"
+    },
+    "draft_reply": "Hi Benjamin, I sincerely apologize for my previous comment. You are absolutely right, and I should have respected the boundaries you set for your own safety. Your commitment to responsible play is important, and I am here to support that. Please let me know if there is anything I can do to help you within the limits you've established."
+   }
+  },
+  "P1041": {
+   "player_id": "P1041",
+   "dialog_id": null,
+   "mode": "no_dialog",
+   "model": "openai:gemini-3-flash-preview",
+   "prompt_version": "v1.3",
+   "hash": "9623becf8c4cce51",
+   "analyzed_at": "2026-11-25T19:53:19",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "VIP-игрок с высоким оборотом в прошлом перестал заходить в аккаунт и вносить депозиты более 25 дней назад. Наблюдается критический риск оттока (churn).",
+    "player_intent": "churn_signal",
+    "player_sentiment": "neutral",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "high",
+    "rg_signals": [],
+    "issues": [],
+    "strengths": [],
+    "scores": null,
+    "next_action": {
+     "owner": "manager",
+     "action": "Связаться с игроком для реактивации, уточнить причину отсутствия и предложить персональный оффер под Live Roulette.",
+     "deadline": "today"
+    },
+    "draft_reply": "Добрый день! Давно вас не было в Luna. Заметила, что вы не заглядывали за столы Live Roulette почти месяц — всё ли в порядке? Буду рада вас видеть снова, подготовила для вас [описание бонуса] в личном кабинете, чтобы возвращение было приятным."
+   }
+  },
+  "P1042": {
+   "player_id": "P1042",
+   "dialog_id": null,
+   "mode": "no_dialog",
+   "model": "openai:gemini-3-flash-preview",
+   "prompt_version": "v1.3",
+   "hash": "8700ad2d34894302",
+   "analyzed_at": "2026-11-25T19:53:21",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок P1042 показывает значительный рост активности и перешел в категорию pre-VIP, однако менеджер еще не инициировал общение. Требуется онбординг и проверка комфортности игровых лимитов на фоне резкого роста депозитов.",
+    "player_intent": "none",
+    "player_sentiment": "neutral",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "low",
+    "rg_signals": [],
+    "issues": [],
+    "strengths": [],
+    "scores": null,
+    "next_action": {
+     "owner": "manager",
+     "action": "Установить первый контакт: представиться персональным менеджером, поздравить с новым статусом и провести мягкий health check в связи с ростом депозитов.",
+     "deadline": "today"
+    },
+    "draft_reply": "Здравствуйте! Меня зовут Ольга, я ваш персональный VIP-менеджер в ORBIT. Заметила, что в последнее время вы стали заглядывать к нам чаще, особенно в Lightning Roulette — отличный выбор! Я здесь, чтобы ваш отдых на сайте был максимально комфортным. Подскажите, всё ли вам нравится в работе сервиса или, возможно, есть какие-то вопросы, в которых я могу помочь?"
+   }
+  },
+  "P1043": {
+   "player_id": "P1043",
+   "dialog_id": null,
+   "mode": "no_dialog",
+   "model": "openai:gemini-3-flash-preview",
+   "prompt_version": "v1.3",
+   "hash": "81125d8db00bc5dc",
+   "analyzed_at": "2026-11-25T19:53:27",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "У игрока наблюдается резкий спад активности (churn -51%) на фоне пяти неудачных попыток депозита за неделю; менеджер не связывался для решения проблемы.",
+    "player_intent": "payment_issue",
+    "player_sentiment": "neutral",
+    "needs_reply": false,
+    "resolved": false,
+    "churn_risk": "high",
+    "rg_signals": [],
+    "issues": [],
+    "strengths": [],
+    "scores": null,
+    "next_action": {
+     "owner": "manager",
+     "action": "Связаться с игроком, чтобы уточнить причину ошибок при депозите и предложить альтернативные платежные методы.",
+     "deadline": "today"
+    },
+    "draft_reply": "Здравствуйте! Это Максим, ваш VIP-менеджер. Заметил, что последние попытки пополнить баланс были неуспешными. Подсказать вам работающий сейчас способ оплаты или помочь разобраться с ошибкой? Не хочется, чтобы технические моменты мешали вам в Big Bass Fishing."
+   }
+  },
+  "P1044": {
+   "player_id": "P1044",
+   "dialog_id": null,
+   "mode": "no_dialog",
+   "model": "openai:gemini-3-flash-preview",
+   "prompt_version": "v1.3",
+   "hash": "a5ed1c0f631bb417",
+   "analyzed_at": "2026-11-25T19:53:29",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Активный VIP-игрок ожидает выплату $3,400, коммуникация со стороны менеджера за отчетный период отсутствует.",
+    "player_intent": "withdrawal",
+    "player_sentiment": "neutral",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "medium",
+    "rg_signals": [],
+    "issues": [],
+    "strengths": [],
+    "scores": null,
+    "next_action": {
+     "owner": "manager",
+     "action": "Уточнить статус вывода в финансовом отделе и написать игроку, чтобы подтвердить сопровождение транзакции.",
+     "deadline": "today"
+    },
+    "draft_reply": "Hi! I noticed you have a pending withdrawal of $3,400. I've already checked with our payments team to make sure everything is on track. I'll let you know as soon as it's processed!"
+   }
+  },
+  "P1045": {
+   "player_id": "P1045",
+   "dialog_id": null,
+   "mode": "no_dialog",
+   "model": "openai:gemini-3-flash-preview",
+   "prompt_version": "v1.3",
+   "hash": "7dec2a6997a6c9ea",
+   "analyzed_at": "2026-11-25T19:54:56",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Активный VIP-игрок из Австралии, предпочитает Lightning Roulette. В последнее время коммуникации не было, игрок стабилен по депозитам.",
+    "player_intent": "none",
+    "player_sentiment": "neutral",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "low",
+    "rg_signals": [],
+    "issues": [],
+    "strengths": [],
+    "scores": null,
+    "next_action": {
+     "owner": "manager",
+     "action": "Провести плановое касание (check-in), уточнить все ли в порядке с игровым опытом и напомнить о доступности личного менеджера.",
+     "deadline": "this_week"
+    },
+    "draft_reply": "Hi! Just wanted to drop a quick note to check how everything is going on your end. I see you've been active with Lightning Roulette lately—hope you're having a great time! If you ever need anything or have any feedback, I'm just a message away. Best of luck!"
+   }
+  },
+  "P1046": {
+   "player_id": "P1046",
+   "dialog_id": null,
+   "mode": "no_dialog",
+   "model": "openai:gemini-3-flash-preview",
+   "prompt_version": "v1.3",
+   "hash": "b01203a54d568248",
+   "analyzed_at": "2026-11-25T19:53:36",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок проявляет стабильную активность и регулярно вносит депозиты, однако за отчетный период коммуникация с менеджером отсутствовала.",
+    "player_intent": "none",
+    "player_sentiment": "neutral",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "low",
+    "rg_signals": [],
+    "issues": [],
+    "strengths": [],
+    "scores": null,
+    "next_action": {
+     "owner": "manager",
+     "action": "Провести плановое касание (проактивный контакт), уточнить игровые впечатления от Sugar Rush и напомнить о своей поддержке.",
+     "deadline": "today"
+    },
+    "draft_reply": "Привет! 👋 Заметила, что ты на днях заходил в Sugar Rush. Как успехи, порадовал ли слот хорошими иксами? Если возникнут вопросы или понадобится помощь — я всегда на связи, пиши!"
+   }
+  },
+  "P1047": {
+   "player_id": "P1047",
+   "dialog_id": null,
+   "mode": "no_dialog",
+   "model": "openai:gemini-3-flash-preview",
+   "prompt_version": "v1.3",
+   "hash": "b414f4de255c4eed",
+   "analyzed_at": "2026-11-25T19:53:35",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Активный VIP-игрок со стабильной игровой активностью; через два дня (20.11) у игрока день рождения, что является ключевым поводом для коммуникации.",
+    "player_intent": "birthday",
+    "player_sentiment": "neutral",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "low",
+    "rg_signals": [],
+    "issues": [],
+    "strengths": [],
+    "scores": null,
+    "next_action": {
+     "owner": "manager",
+     "action": "Подготовить и отправить персональное поздравление с бонусом ко дню рождения 20 ноября.",
+     "deadline": "48h"
+    },
+    "draft_reply": "Здравствуйте! Заглянула в календарь и увидела, что у вас совсем скоро день рождения! 🎂 Обязательно свяжусь с вами 20-го числа, чтобы поздравить лично и вручить подарок. Хорошего настроения и удачи в Gates of Zeus!"
+   }
+  },
+  "P1048": {
+   "player_id": "P1048",
+   "dialog_id": null,
+   "mode": "no_dialog",
+   "model": "openai:gemini-3-flash-preview",
+   "prompt_version": "v1.3",
+   "hash": "ab91c0b101fd480a",
+   "analyzed_at": "2026-11-25T19:55:01",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок показывает рост активности (депозиты выросли с $600 до $1600 за 30 дней), но менеджер еще не вступал в коммуникацию для онбординга.",
+    "player_intent": "none",
+    "player_sentiment": "neutral",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "low",
+    "rg_signals": [],
+    "issues": [],
+    "strengths": [],
+    "scores": null,
+    "next_action": {
+     "owner": "manager",
+     "action": "Установить первый контакт: представиться личным менеджером, отметить предпочтения игрока (Book of Gold) и предложить помощь по любым вопросам.",
+     "deadline": "today"
+    },
+    "draft_reply": "Hi! This is Tom, your personal manager from MAPLE. I noticed you've been quite active lately and especially enjoy Book of Gold — it's a great choice! I'm here to make sure you have the best experience, so feel free to reach out to me directly if you have any questions or need assistance."
+   }
+  },
+  "P1049": {
+   "player_id": "P1049",
+   "dialog_id": null,
+   "mode": "no_dialog",
+   "model": "openai:gemini-3-flash-preview",
+   "prompt_version": "v1.3",
+   "hash": "c5dfdbd7f2e53ab7",
+   "analyzed_at": "2026-11-25T19:53:42",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "Игрок демонстрирует выраженный паттерн догона (рост количества депозитов при снижении среднего чека) и отсутствие выводов; менеджер в данный период активность не проявлял.",
+    "player_intent": "none",
+    "player_sentiment": "neutral",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "medium",
+    "rg_signals": [
+     {
+      "code": "loss_chasing",
+      "evidence": "депозитов 30 vs 12, средний чек $227 vs $542"
+     },
+     {
+      "code": "bonus_dependency",
+      "evidence": "12 шт. на $1 500 (22% от депозитов)"
+     }
+    ],
+    "issues": [],
+    "strengths": [],
+    "scores": null,
+    "next_action": {
+     "owner": "manager",
+     "action": "Провести неформальный RG-чек (проверку самочувствия) без предложения бонусов, учитывая участившиеся транзакции и паттерн догона.",
+     "deadline": "today"
+    },
+    "draft_reply": "Привет! Заметил, что в последнее время вы часто заходите в Sweet Candy Bonanza. Решил просто уточнить, всё ли в порядке и приносит ли игра удовольствие? Если вдруг захочется сделать паузу или настроить лимиты на сессию — пишите, я всегда на связи и во всём помогу."
+   }
+  },
+  "P1050": {
+   "player_id": "P1050",
+   "dialog_id": null,
+   "mode": "no_dialog",
+   "model": "openai:gemini-3-flash-preview",
+   "prompt_version": "v1.3",
+   "hash": "f1bfcac740fc43d8",
+   "analyzed_at": "2026-11-25T19:53:49",
+   "unverified_evidence": [],
+   "analysis": {
+    "summary": "VIP-игрок находится в глубоком оттоке: отсутствие активности в течение 19 дней и падение депозитов на 100% после активного октября.",
+    "player_intent": "churn_signal",
+    "player_sentiment": "neutral",
+    "needs_reply": false,
+    "resolved": true,
+    "churn_risk": "high",
+    "rg_signals": [],
+    "issues": [],
+    "strengths": [],
+    "scores": null,
+    "next_action": {
+     "owner": "manager",
+     "action": "Связаться с игроком для реактивации, уточнить причину отсутствия и предложить персональный бонус в его любимой игре Wolf Gold.",
+     "deadline": "today"
+    },
+    "draft_reply": "Hi! It's Emily from KOALA. I noticed you haven't been around for a while and wanted to check in. We miss seeing you on Wolf Gold! Is everything okay? Let me know if you'd like a special bonus to get back into the action, or if there is anything I can help you with."
+   }
+  }
+ },
+ "meta": {
+  "models": [
+   "openai:gemini-3-flash-preview",
+   "openai:gemini-3.5-flash"
+  ],
+  "prompt_version": "v1.3",
+  "updated_at": "2026-11-25T20:08:28",
+  "n_items": 50
+ }
+}

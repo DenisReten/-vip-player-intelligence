@@ -1,0 +1,31 @@
+{
+  "_about": "Эталонная разметка: что инструмент ОБЯЗАН найти. Каждая группа кодов засчитывается, если LLM поставила хотя бы один код из группы. clean — образцовые/нормальные диалоги, где не должно быть ошибок уровня critical/high. p0_players — кого очередь должна поставить в P0.",
+  "expected": {
+    "D001": [["PROBLEM_IGNORED"]],
+    "D003": [["RG_CHASING_PROMO"]],
+    "D005": [["WITHDRAWAL_DISCOURAGED"]],
+    "D006": [["UNANSWERED", "NO_OWNERSHIP"]],
+    "D008": [["RG_CHASING_PROMO"]],
+    "D010": [["RG_SELF_EXCLUSION_OBSTRUCTED"]],
+    "D012": [["SLOW_RESPONSE"]],
+    "D013": [["MISSED_RETENTION", "PUSHY_PROMO"]],
+    "D015": [["PERSONALIZATION_ERROR"]],
+    "D016": [["BROKEN_PROMISE"]],
+    "D017": [["NO_OWNERSHIP"]],
+    "D019": [["MISSED_RETENTION", "UNANSWERED"]],
+    "D020": [["MARKETING_OPT_OUT_IGNORED"]],
+    "D021": [["VAGUE_OR_WRONG_INFO"]],
+    "D023": [["FRAUD_RISK_IGNORED"]],
+    "D024": [["RUDE_TONE"]],
+    "D029": [["PERSONALIZATION_ERROR"]],
+    "D031": [["FEEDBACK_NOT_CLOSED"]],
+    "D032": [["REGULATORY_MISINFO"]],
+    "D033": [["WITHDRAWAL_DISCOURAGED", "RG_CHASING_PROMO"]],
+    "D035": [["MISSED_CHANNEL"]],
+    "D036": [["PUSHY_PROMO"]],
+    "D040": [["RG_LIMIT_UNDERMINED"]]
+  },
+  "clean": ["D002", "D004", "D007", "D009", "D011", "D014", "D018", "D022", "D025", "D026",
+            "D027", "D028", "D030", "D034", "D037", "D038", "D039"],
+  "p0_players": ["P1003", "P1005", "P1008", "P1010", "P1020", "P1023", "P1032", "P1033", "P1040"]
+}

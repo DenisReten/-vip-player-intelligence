@@ -1,0 +1,147 @@
+{
+  "sync": {
+    "window_days": 30,
+    "interval_minutes": 15,
+    "analyze_after_sync": true
+  },
+  "telegram_app": {
+    "api_id_env": "TG_API_ID",
+    "api_hash_env": "TG_API_HASH"
+  },
+  "whatsapp_app": {
+    "verify_token_env": "WA_VERIFY_TOKEN",
+    "app_secret_env": "WA_APP_SECRET"
+  },
+  "managers": {
+    "Emily": {
+      "telegram": {
+        "enabled": false,
+        "account": "",
+        "session_env": "TG_SESSION_EMILY"
+      },
+      "whatsapp": {
+        "enabled": false,
+        "phone_number_id": "",
+        "display_number": ""
+      },
+      "email": {
+        "enabled": false,
+        "address": "",
+        "imap_host": "",
+        "imap_port": 993,
+        "folders": [
+          "INBOX",
+          "Sent"
+        ],
+        "password_env": "IMAP_PASSWORD_EMILY"
+      },
+      "demo": {
+        "enabled": true
+      }
+    },
+    "Tom": {
+      "telegram": {
+        "enabled": false,
+        "account": "",
+        "session_env": "TG_SESSION_TOM"
+      },
+      "whatsapp": {
+        "enabled": false,
+        "phone_number_id": "",
+        "display_number": ""
+      },
+      "email": {
+        "enabled": false,
+        "address": "",
+        "imap_host": "",
+        "imap_port": 993,
+        "folders": [
+          "INBOX",
+          "Sent"
+        ],
+        "password_env": "IMAP_PASSWORD_TOM"
+      },
+      "demo": {
+        "enabled": true
+      }
+    },
+    "Алина": {
+      "telegram": {
+        "enabled": false,
+        "account": "",
+        "session_env": "TG_SESSION_ALINA"
+      },
+      "whatsapp": {
+        "enabled": false,
+        "phone_number_id": "",
+        "display_number": ""
+      },
+      "email": {
+        "enabled": false,
+        "address": "",
+        "imap_host": "",
+        "imap_port": 993,
+        "folders": [
+          "INBOX",
+          "Sent"
+        ],
+        "password_env": "IMAP_PASSWORD_ALINA"
+      },
+      "demo": {
+        "enabled": true
+      }
+    },
+    "Максим": {
+      "telegram": {
+        "enabled": false,
+        "account": "",
+        "session_env": "TG_SESSION_MAKSIM"
+      },
+      "whatsapp": {
+        "enabled": false,
+        "phone_number_id": "",
+        "display_number": ""
+      },
+      "email": {
+        "enabled": false,
+        "address": "",
+        "imap_host": "",
+        "imap_port": 993,
+        "folders": [
+          "INBOX",
+          "Sent"
+        ],
+        "password_env": "IMAP_PASSWORD_MAKSIM"
+      },
+      "demo": {
+        "enabled": true
+      }
+    },
+    "Ольга": {
+      "telegram": {
+        "enabled": false,
+        "account": "",
+        "session_env": "TG_SESSION_OLGA"
+      },
+      "whatsapp": {
+        "enabled": false,
+        "phone_number_id": "",
+        "display_number": ""
+      },
+      "email": {
+        "enabled": false,
+        "address": "",
+        "imap_host": "",
+        "imap_port": 993,
+        "folders": [
+          "INBOX",
+          "Sent"
+        ],
+        "password_env": "IMAP_PASSWORD_OLGA"
+      },
+      "demo": {
+        "enabled": true
+      }
+    }
+  }
+}
